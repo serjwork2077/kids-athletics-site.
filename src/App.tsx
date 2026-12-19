@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Menu, X, ArrowRight, Trophy, PersonStanding, HeartPulse, Users, ChevronDown, Instagram, Send, Play, CheckCircle2 } from 'lucide-react'
 
-const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
+const asset = (path: string) => `/kids-athletics-site./${path}`
 
 const directions = [
   { title: 'Бег', age: 'Скорость и выносливость', image: asset('images/running.jpg'), icon: '↗' },
