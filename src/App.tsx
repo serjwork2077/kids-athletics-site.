@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { Menu, X, ArrowRight, Trophy, PersonStanding, HeartPulse, Users, ChevronDown, Instagram, Send, Play, CheckCircle2 } from 'lucide-react'
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
+
 const directions = [
-  { title: 'Бег', age: 'Скорость и выносливость', image: '/images/running.jpg', icon: '↗' },
-  { title: 'Прыжки', age: 'Координация и сила', image: '/images/jumping.jpg', icon: '↗' },
-  { title: 'Эстафеты', age: 'Командный дух', image: '/images/relay.jpg', icon: '↗' },
-  { title: 'Общая физическая подготовка', age: 'Сила, ловкость и гибкость', image: '/images/fitness.jpg', icon: '↗' },
+  { title: 'Бег', age: 'Скорость и выносливость', image: asset('images/running.jpg'), icon: '↗' },
+  { title: 'Прыжки', age: 'Координация и сила', image: asset('images/jumping.jpg'), icon: '↗' },
+  { title: 'Эстафеты', age: 'Командный дух', image: asset('images/relay.jpg'), icon: '↗' },
+  { title: 'Общая физическая подготовка', age: 'Сила, ловкость и гибкость', image: asset('images/fitness.jpg'), icon: '↗' },
 ]
 const coaches = [
-  { name: 'Анна Сергеевна Иванова', role: 'Тренер высшей категории по лёгкой атлетике', image: '/images/coach-anna.jpg' },
-  { name: 'Дмитрий Андреевич Петров', role: 'Тренер первой категории по лёгкой атлетике', image: '/images/coach-dmitry.jpg' },
-  { name: 'Елена Викторовна Смирнова', role: 'Тренер по ОФП и растяжке', image: '/images/coach-elena.jpg' },
+  { name: 'Анна Сергеевна Иванова', role: 'Тренер высшей категории по лёгкой атлетике', image: asset('images/coach-anna.jpg') },
+  { name: 'Дмитрий Андреевич Петров', role: 'Тренер первой категории по лёгкой атлетике', image: asset('images/coach-dmitry.jpg') },
+  { name: 'Елена Викторовна Смирнова', role: 'Тренер по ОФП и растяжке', image: asset('images/coach-elena.jpg') },
 ]
 const benefits = [
   { title: 'Профессиональные тренеры', Icon: Trophy },
@@ -33,7 +35,7 @@ function App() {
   const nav = [['О школе', '#about'], ['Направления', '#directions'], ['Тренеры', '#coaches'], ['Расписание', '#schedule'], ['Контакты', '#contacts']]
   return <div className="site-shell">
     <header className="header">
-      <a className="brand" href="#top" aria-label="На главную"><img src="/images/logo.webp" alt="Логотип секции лёгкой атлетики" /><span><b>ЛЁГКАЯ<br/>АТЛЕТИКА</b><small>ДЕТСКАЯ СЕКЦИЯ</small></span></a>
+      <a className="brand" href="#top" aria-label="На главную"><img src=asset('images/logo.webp') alt="Логотип секции лёгкой атлетики" /><span><b>ЛЁГКАЯ<br/>АТЛЕТИКА</b><small>ДЕТСКАЯ СЕКЦИЯ</small></span></a>
       <nav className="desktop-nav">{nav.map(([label, href]) => <a key={href} href={href}>{label}{label === 'О школе' || label === 'Направления' ? <ChevronDown size={13}/> : null}</a>)}</nav>
       <button className="btn btn-lime header-cta" onClick={openForm}>Записаться на пробное занятие <ArrowRight size={16}/></button>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Открыть меню">{menuOpen ? <X/> : <Menu/>}</button>
@@ -92,7 +94,7 @@ function App() {
 
       <section className="section wrap team-section" id="schedule">
         <div className="section-intro"><span className="eyebrow">НАША КОМАНДА</span><h2>Спорт.<br/>Дружба.<br/>Развитие.</h2><p>Яркие моменты наших тренировок, соревнований и командных побед.</p><button className="text-link button-link" onClick={() => document.getElementById('gallery')?.scrollIntoView({behavior:'smooth'})}>Смотреть галерею <ArrowRight size={16}/></button></div>
-        <div className="gallery" id="gallery"><img className="gallery-large" src="/images/team.jpg" alt="Команда юных спортсменов"/><img src="/images/relay-team.jpg" alt="Эстафета"/><img src="/images/high-jump.jpg" alt="Тренировка по прыжкам"/></div>
+        <div className="gallery" id="gallery"><img className="gallery-large" src=asset('images/team.jpg') alt="Команда юных спортсменов"/><img src=asset('images/relay-team.jpg') alt="Эстафета"/><img src=asset('images/high-jump.jpg') alt="Тренировка по прыжкам"/></div>
       </section>
 
       <section className="final-cta">
@@ -104,7 +106,7 @@ function App() {
 
     <footer className="footer" id="contacts">
       <div className="wrap footer-inner">
-        <a className="brand brand-footer" href="#top"><img src="/images/logo.webp" alt=""/><span><b>ЛЁГКАЯ<br/>АТЛЕТИКА</b><small>ДЕТСКАЯ СЕКЦИЯ</small></span></a>
+        <a className="brand brand-footer" href="#top"><img src=asset('images/logo.webp') alt=""/><span><b>ЛЁГКАЯ<br/>АТЛЕТИКА</b><small>ДЕТСКАЯ СЕКЦИЯ</small></span></a>
         <div className="footer-nav">{nav.map(([label, href]) => <a key={href} href={href}>{label}</a>)}</div>
         <div className="socials"><a href="#" aria-label="Социальная сеть"><Instagram/></a><a href="#" aria-label="Telegram"><Send/></a><a href="#" aria-label="Видео"><Play/></a></div>
         <p className="footer-motto">Быть сильным —<br/>значит быть счастливым!</p>
